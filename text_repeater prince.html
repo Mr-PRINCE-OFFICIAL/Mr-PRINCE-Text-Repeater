@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>𝗧𝗘𝗫𝗧 𝗥𝗘𝗣𝗘𝗔𝗧𝗘𝗥</title>
+      <link rel="icon" type="image/x-icon" href="https://i.ibb.co/3ZKcTTn/1000802482.png">
+    <!-- Font Awesome for Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #fce4b8, #f8d5a3);
+      background-attachment: fixed;
+      font-family: 'Nunito', 'Fredoka One', cursive, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+    }
+
+    /* ——— FLOATING SHAPES ——— */
+    .floating-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.15;
+      animation: floatUp 12s infinite ease-in-out;
+    }
+
+    .shape:nth-child(1) {
+      width: 120px;
+      height: 120px;
+      background: #ff6b9d;
+      left: 5%;
+      bottom: -30px;
+      animation-delay: 0s;
+      animation-duration: 14s;
+    }
+    .shape:nth-child(2) {
+      width: 80px;
+      height: 80px;
+      background: #ffd93d;
+      right: 8%;
+      bottom: -20px;
+      animation-delay: 2s;
+      animation-duration: 16s;
+    }
+    .shape:nth-child(3) {
+      width: 100px;
+      height: 100px;
+      background: #6bcbff;
+      left: 50%;
+      bottom: -40px;
+      animation-delay: 4s;
+      animation-duration: 18s;
+    }
+    .shape:nth-child(4) {
+      width: 60px;
+      height: 60px;
+      background: #a8e6cf;
+      left: 20%;
+      bottom: -20px;
+      animation-delay: 1s;
+      animation-duration: 13s;
+    }
+    .shape:nth-child(5) {
+      width: 90px;
+      height: 90px;
+      background: #ffb347;
+      right: 25%;
+      bottom: -30px;
+      animation-delay: 3s;
+      animation-duration: 15s;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0.1;
+      }
+      50% {
+        opacity: 0.25;
+        transform: translateY(-80vh) rotate(180deg) scale(1.2);
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(0.6);
+        opacity: 0.05;
+      }
+    }
+
+    /* ——— BOUNCING ICON ——— */
+    .bounce-icon {
+      position: fixed;
+      font-size: 2.2rem;
+      top: 15px;
+      right: 20px;
+      animation: bounce 2s infinite;
+      z-index: 2;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.1));
+      pointer-events: none;
+      color: #ff6b4a;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    /* ——— CARTOON CARD ——— */
+    .card {
+      width: 100%;
+      max-width: 860px;
+      height: 100%;
+      max-height: 780px;
+      background: rgba(255, 245, 225, 0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-radius: 4rem 4rem 3rem 3rem;
+      padding: 2rem 2rem 1.8rem;
+      border: 4px solid rgba(255, 215, 140, 0.5);
+      box-shadow: 0 20px 60px rgba(180, 100, 30, 0.2), 
+                  inset 0 -6px 0 rgba(200, 150, 80, 0.2),
+                  inset 0 4px 20px rgba(255, 255, 200, 0.3);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+      transition: 0.3s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "\f005";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      top: -8px;
+      left: 30px;
+      font-size: 2.5rem;
+      animation: spinStar 6s infinite linear;
+      filter: drop-shadow(0 4px 8px rgba(255,200,0,0.3));
+      color: #ffb347;
+    }
+
+    @keyframes spinStar {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.2); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .card::after {
+      content: "\f002";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      bottom: -5px;
+      right: 25px;
+      font-size: 2.2rem;
+      animation: wiggle 3s infinite ease-in-out;
+      filter: drop-shadow(0 4px 8px rgba(255,100,200,0.2));
+      color: #6bcbff;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-8deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.1); }
+    }
+
+    /* ——— HEADER ——— */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 0.2rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .title-group h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.2rem;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #ff6b4a, #ff8a5c, #f5a623);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 4px 12px rgba(255, 100, 50, 0.2);
+      line-height: 1.2;
+    }
+
+    .title-group i {
+      font-size: 2rem;
+      color: #ff6b4a;
+      filter: drop-shadow(0 4px 8px rgba(255,100,50,0.2));
+    }
+
+    .infinity-badge {
+      background: rgba(255, 200, 50, 0.25);
+      border: 3px solid #ffb347;
+      border-radius: 60px;
+      padding: 0.15rem 1rem 0.15rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #b46f2a;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.5px;
+      font-family: 'Nunito', sans-serif;
+      animation: pop 2s infinite;
+    }
+
+    @keyframes pop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .infinity-badge i {
+      font-size: 1.1rem;
+      color: #ff6b4a;
+    }
+
+    .subhead {
+      color: #8b6b3e;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-left: 5px solid #ffb347;
+      padding-left: 0.9rem;
+      margin-bottom: 1rem;
+      opacity: 0.8;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .subhead i {
+      color: #ff6b4a;
+      font-size: 1rem;
+    }
+
+    /* ——— INPUT ——— */
+    .input-area {
+      margin-bottom: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .input-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.3rem;
+      color: #7a5d38;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .input-label i {
+      margin-right: 0.3rem;
+      color: #ff6b4a;
+    }
+
+    .input-label small {
+      font-weight: 600;
+      background: rgba(255, 200, 100, 0.2);
+      padding: 0.1rem 0.9rem;
+      border-radius: 30px;
+      color: #a77b4a;
+      font-size: 0.7rem;
+      border: 2px dashed #f5c78a;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .input-label small i {
+      font-size: 0.6rem;
+      color: #ff6b4a;
+    }
+
+    #sourceText {
+      width: 100%;
+      padding: 0.9rem 1.3rem;
+      font-size: 1rem;
+      border: 4px solid #f5c78a;
+      border-radius: 2.5rem;
+      background: rgba(255, 248, 235, 0.8);
+      backdrop-filter: blur(6px);
+      color: #3d2b16;
+      resize: none;
+      min-height: 64px;
+      max-height: 100px;
+      line-height: 1.5;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      transition: 0.25s;
+      box-shadow: inset 0 4px 12px rgba(150, 100, 30, 0.08), 0 4px 0 #c9a06c;
+    }
+
+    #sourceText:focus {
+      outline: none;
+      border-color: #ff9f4a;
+      box-shadow: inset 0 4px 12px rgba(150, 100, 30, 0.1), 0 6px 0 #b8834a, 0 0 0 6px rgba(255, 180, 60, 0.15);
+      background: #fffcf0;
+    }
+
+    #sourceText::placeholder {
+      color: #b6905a;
+      font-weight: 600;
+      opacity: 0.6;
+    }
+
+    /* ——— CONTROLS ——— */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: rgba(255, 235, 200, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 0.9rem 1.2rem;
+      border-radius: 60px;
+      border: 4px solid #f5d7a8;
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 0 #c9a06c;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .repeat-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 0 1 auto;
+    }
+
+    .repeat-group label {
+      font-weight: 800;
+      color: #7a5d38;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .repeat-group label i {
+      color: #ff6b4a;
+      font-size: 0.9rem;
+    }
+
+    .repeat-group input {
+      width: 75px;
+      padding: 0.4rem 0.1rem;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      background: #fff8e8;
+      border: 4px solid #f5c78a;
+      border-radius: 60px;
+      color: #3d2b16;
+      transition: 0.2s;
+      font-family: 'Nunito', sans-serif;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04), 0 3px 0 #c9a06c;
+      flex-shrink: 0;
+    }
+
+    .repeat-group input:focus {
+      outline: none;
+      border-color: #ff9f4a;
+      box-shadow: 0 0 0 4px rgba(255, 180, 60, 0.15), 0 3px 0 #b8834a;
+    }
+
+    .repeat-group input[type="number"]::-webkit-inner-spin-button {
+      opacity: 0.6;
+    }
+
+    .repeat-group .multiply-sign {
+      color: #a77b4a;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ——— REPEAT QUICK BUTTONS ——— */
+    .quick-repeat-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quick-repeat-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.3rem 0.9rem;
+      border: 3px solid #f5c78a;
+      border-radius: 60px;
+      background: rgba(255, 248, 235, 0.6);
+      backdrop-filter: blur(4px);
+      color: #7a5d38;
+      font-weight: 800;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      font-family: 'Nunito', sans-serif;
+      box-shadow: 0 3px 0 #c9a06c;
+      white-space: nowrap;
+      min-width: 44px;
+    }
+
+    .quick-repeat-btn:hover {
+      background: rgba(255, 220, 180, 0.8);
+      transform: scale(0.96);
+    }
+
+    .quick-repeat-btn:active {
+      transform: translateY(3px) scale(0.95);
+      box-shadow: 0 0px 0 #c9a06c;
+    }
+
+    .quick-repeat-btn i {
+      margin-right: 0.2rem;
+      font-size: 0.7rem;
+      color: #ff6b4a;
+    }
+
+    /* ——— ACTION BUTTONS ——— */
+    .action-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      flex: 1 1 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.3rem;
+      border: none;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+      border: 3px solid rgba(255,255,255,0.2);
+      flex: 1 1 auto;
+      min-width: 90px;
+      max-width: 160px;
+    }
+
+    .btn:active {
+      transform: translateY(4px) scale(0.95);
+      box-shadow: 0 0px 0 rgba(0,0,0,0.1);
+    }
+
+    .btn i {
+      font-size: 0.85rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #ff8a5c, #f5723a);
+      color: white;
+      box-shadow: 0 4px 0 #b85a2a, 0 6px 16px rgba(255, 100, 30, 0.25);
+      border-color: #ffaa7a;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(145deg, #ff9a6e, #f77d45);
+      transform: scale(0.96);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 230, 200, 0.6);
+      backdrop-filter: blur(4px);
+      border: 3px solid #f5c78a;
+      color: #7a5d38;
+      box-shadow: 0 4px 0 #c9a06c;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 220, 180, 0.8);
+      transform: scale(0.96);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 230, 200, 0.6);
+      backdrop-filter: blur(4px);
+      border: 3px solid #f5c78a;
+      padding: 0.55rem 1.3rem;
+      border-radius: 60px;
+      font-weight: 800;
+      color: #7a5d38;
+      cursor: pointer;
+      transition: 0.12s ease;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      box-shadow: 0 4px 0 #c9a06c;
+      flex: 1 1 auto;
+      min-width: 90px;
+      max-width: 160px;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 220, 180, 0.8);
+      transform: scale(0.96);
+    }
+
+    .copy-btn:active {
+      transform: translateY(4px) scale(0.95);
+      box-shadow: 0 0px 0 #c9a06c;
+    }
+
+    .copy-btn i {
+      font-size: 0.85rem;
+    }
+
+    /* ——— OUTPUT ——— */
+    .output-section {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      margin-top: 0.1rem;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .output-header span {
+      font-weight: 800;
+      color: #7a5d38;
+      font-size: 0.85rem;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .output-header span i {
+      color: #ff6b4a;
+    }
+
+    .char-badge {
+      background: rgba(255, 200, 100, 0.2);
+      padding: 0.15rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #8b6b3e;
+      border: 3px solid #f5c78a;
+      backdrop-filter: blur(4px);
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .char-badge i {
+      font-size: 0.7rem;
+      color: #ff6b4a;
+    }
+
+    #output {
+      flex: 1 1 auto;
+      width: 100%;
+      padding: 1rem 1.4rem;
+      border-radius: 2.5rem;
+      background: rgba(255, 248, 235, 0.6);
+      backdrop-filter: blur(6px);
+      border: 4px solid #f5d7a8;
+      min-height: 70px;
+      max-height: 100%;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #3d2b16;
+      box-shadow: inset 0 6px 20px rgba(150, 100, 30, 0.06), 0 4px 0 #c9a06c;
+      transition: 0.2s;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+    }
+
+    #output:empty::before {
+      content: "\f002  repeated text will appear here …";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      color: #b6905a;
+      font-style: italic;
+      opacity: 0.5;
+      font-weight: 600;
+    }
+
+    #output::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #output::-webkit-scrollbar-track {
+      background: rgba(200, 160, 100, 0.1);
+      border-radius: 10px;
+    }
+
+    #output::-webkit-scrollbar-thumb {
+      background: #e8b87a;
+      border-radius: 10px;
+      border: 2px solid #f5d7a8;
+    }
+
+    /* ——— FOOTER ——— */
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.5rem;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .limit-badge {
+      font-size: 0.7rem;
+      background: rgba(255, 200, 100, 0.15);
+      padding: 0.15rem 1.2rem;
+      border-radius: 60px;
+      color: #8b6b3e;
+      border: 3px solid #f5d7a8;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .limit-badge i {
+      color: #ff6b4a;
+      font-size: 0.7rem;
+    }
+
+    /* ——— RESPONSIVE MOBILE ——— */
+    @media (max-width: 640px) {
+      body { padding: 8px; }
+      .card {
+        max-height: 100vh;
+        max-height: 100dvh;
+        border-radius: 2.5rem 2.5rem 2rem 2rem;
+        padding: 1.2rem 1rem 1rem;
+        max-width: 100%;
+        border-width: 3px;
+      }
+      .card::before { font-size: 1.8rem; left: 15px; top: -5px; }
+      .card::after { font-size: 1.8rem; right: 15px; }
+      .title-group h1 { font-size: 1.6rem; }
+      .title-group i { font-size: 1.5rem; }
+      .infinity-badge { font-size: 0.65rem; padding: 0.1rem 0.7rem 0.1rem 0.5rem; border-width: 2px; }
+      .subhead { font-size: 0.75rem; padding-left: 0.7rem; margin-bottom: 0.8rem; border-left-width: 4px; }
+      #sourceText { min-height: 48px; padding: 0.7rem 1rem; font-size: 0.9rem; border-radius: 2rem; border-width: 3px; }
+      .controls {
+        padding: 0.7rem 0.8rem;
+        border-radius: 40px;
+        gap: 0.5rem;
+        margin-bottom: 0.8rem;
+        border-width: 3px;
+      }
+      .controls-row {
+        gap: 0.5rem;
+        flex-direction: column;
+        width: 100%;
+      }
+      .repeat-group { 
+        width: 100%;
+        justify-content: center;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+      .repeat-group label { font-size: 0.8rem; }
+      .repeat-group input { width: 65px; padding: 0.35rem 0.1rem; font-size: 0.9rem; border-width: 3px; }
+      .quick-repeat-group {
+        width: 100%;
+        justify-content: center;
+        gap: 0.3rem;
+      }
+      .quick-repeat-btn {
+        padding: 0.25rem 0.7rem;
+        font-size: 0.7rem;
+        min-width: 40px;
+        border-width: 2px;
+      }
+      .action-group {
+        width: 100%;
+        gap: 0.4rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .btn { 
+        padding: 0.45rem 0.7rem; 
+        font-size: 0.75rem; 
+        border-width: 2px;
+        min-width: 70px;
+        flex: 1 1 auto;
+        max-width: none;
+      }
+      .btn i { font-size: 0.8rem; }
+      .copy-btn { 
+        padding: 0.45rem 0.7rem; 
+        font-size: 0.75rem;
+        border-width: 2px;
+        min-width: 70px;
+        flex: 1 1 auto;
+        max-width: none;
+      }
+      .copy-btn i { font-size: 0.8rem; }
+      .output-header span { font-size: 0.75rem; }
+      .char-badge { font-size: 0.6rem; padding: 0.1rem 0.9rem; border-width: 2px; }
+      #output { 
+        padding: 0.7rem 1rem; 
+        font-size: 0.85rem; 
+        min-height: 50px;
+        border-radius: 2rem;
+        border-width: 3px;
+      }
+      .limit-badge { font-size: 0.55rem; padding: 0.1rem 0.8rem; border-width: 2px; }
+      .footer-actions { justify-content: center; margin-top: 0.4rem; }
+      .bounce-icon { font-size: 1.6rem; top: 10px; right: 12px; }
+    }
+
+    @media (max-width: 400px) {
+      .card { padding: 0.8rem 0.6rem 0.6rem; border-radius: 2rem; }
+      .title-group h1 { font-size: 1.3rem; }
+      .controls { padding: 0.5rem 0.6rem; gap: 0.4rem; }
+      .repeat-group input { width: 55px; font-size: 0.8rem; padding: 0.3rem 0.1rem; }
+      .quick-repeat-btn { padding: 0.2rem 0.5rem; font-size: 0.6rem; min-width: 34px; }
+      .btn { padding: 0.35rem 0.5rem; font-size: 0.65rem; min-width: 55px; }
+      .copy-btn { padding: 0.35rem 0.5rem; font-size: 0.65rem; min-width: 55px; }
+      #sourceText { min-height: 40px; font-size: 0.8rem; padding: 0.5rem 0.8rem; }
+      #output { padding: 0.5rem 0.8rem; font-size: 0.8rem; min-height: 40px; }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .card { max-height: 95vh; padding: 0.7rem 1rem; }
+      .title-group h1 { font-size: 1.4rem; }
+      #sourceText { min-height: 36px; max-height: 55px; }
+      .controls { padding: 0.4rem 0.7rem; margin-bottom: 0.5rem; gap: 0.3rem; }
+      .controls-row { flex-direction: row; flex-wrap: wrap; }
+      .repeat-group { width: auto; flex: 0 1 auto; }
+      .repeat-group input { width: 60px; padding: 0.3rem 0.1rem; font-size: 0.85rem; }
+      .quick-repeat-group { width: auto; flex: 0 1 auto; }
+      .quick-repeat-btn { padding: 0.2rem 0.6rem; font-size: 0.65rem; }
+      .action-group { width: auto; flex-direction: row; flex-wrap: wrap; }
+      .btn { padding: 0.3rem 0.6rem; font-size: 0.65rem; min-width: 55px; flex: 0 1 auto; }
+      .copy-btn { padding: 0.3rem 0.6rem; font-size: 0.65rem; min-width: 55px; flex: 0 1 auto; }
+      #output { min-height: 35px; max-height: 100px; }
+      .subhead { margin-bottom: 0.4rem; font-size: 0.7rem; }
+      .footer-actions { margin-top: 0.2rem; }
+      .bounce-icon { font-size: 1.3rem; top: 5px; right: 10px; }
+      .card::before, .card::after { font-size: 1.4rem; }
+    }
+
+    /* ——— LAYOUT FIX (choti screen par scroll) ——— */
+    html, body { height: auto; overflow: auto; overflow-x: hidden; }
+    body { min-height: 100dvh; }
+    .card { height: auto; max-height: none; animation: cardIn .7s cubic-bezier(.2,1.3,.4,1) both; }
+    #output { flex: none; min-height: 140px; max-height: 40vh; }
+
+    /* ——— NEW CONTROLS ——— */
+    .theme-btn { margin-left: auto; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #f5c78a;
+      background: #fff8e8; color: #b46f2a; font-size: 1.1rem; cursor: pointer; transition: transform .4s; }
+    .theme-btn:hover { transform: rotate(25deg) scale(1.1); }
+    #separator { padding: .4rem .8rem; border-radius: 60px; border: 3px solid #f5c78a; background: #fff8e8;
+      color: #3d2b16; font: 800 .85rem 'Nunito', sans-serif; }
+    .bounce-icon { top: auto; bottom: 15px; }
+    #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 150px); visibility: hidden;
+      background: #3d2b16; color: #fff; padding: .7rem 1.3rem; border-radius: 60px; font-weight: 800;
+      z-index: 9; transition: .35s; text-align: center; width: max-content; max-width: 90vw; }
+    #toast.show { transform: translate(-50%, 0); visibility: visible; }
+    #output.flash { animation: flash .6s; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(40px) scale(.95); } }
+    @keyframes flash { 40% { transform: scale(1.015); border-color: #ff9f4a; } }
+
+    /* ——— DARK MODE ——— */
+    body, .card, .controls, #sourceText, #output { transition: background-color .4s, color .4s, border-color .4s; }
+    [data-theme="dark"] { color-scheme: dark; }
+    [data-theme="dark"] body { background: radial-gradient(circle at 20% 30%, #2b2250, #120f24); }
+    [data-theme="dark"] .card { background: rgba(32,27,54,.9); border-color: #55467f; box-shadow: 0 20px 60px #0008; }
+    [data-theme="dark"] :is(.controls, #sourceText, #output, #separator, .theme-btn, .repeat-group input,
+      .quick-repeat-btn, .btn-secondary, .copy-btn) { background: #2b2447; color: #f3eaff; border-color: #6a589c; box-shadow: 0 3px 0 #463873; }
+    [data-theme="dark"] :is(.subhead, .input-label, .input-label small, .repeat-group label, .output-header span,
+      .char-badge, .limit-badge, .infinity-badge, .multiply-sign) { color: #e4d6ff; }
+    [data-theme="dark"] #sourceText::placeholder { color: #b8a8e0; }
+    [data-theme="dark"] #toast { background: #f3eaff; color: #201b36; }
+
+    /* ——— EXTRA STYLE + ANIMATIONS ——— */
+    body { background: linear-gradient(-45deg, #fce4b8, #ffd1dc, #d4ecff, #e2d6ff); background-size: 400% 400%; animation: aurora 16s ease infinite; }
+    [data-theme="dark"] body { background: linear-gradient(-45deg, #120f24, #2b1a4a, #0f2a44, #3a1638); background-size: 400% 400%; }
+    .title-group h1 { background: linear-gradient(90deg, #ff6b4a, #f5a623, #ff5fa2, #7c6cff, #ff6b4a); background-size: 300% auto;
+      -webkit-background-clip: text; background-clip: text; animation: shine 6s linear infinite; }
+    .title-group > i { animation: spin 4s ease-in-out infinite; }
+    .card > * { animation: rise .6s ease both; }
+    .card > :nth-child(2) { animation-delay: .1s; }
+    .card > :nth-child(3) { animation-delay: .2s; }
+    .card > :nth-child(4) { animation-delay: .3s; }
+    .card > :nth-child(5) { animation-delay: .4s; }
+    .btn, .copy-btn, .quick-repeat-btn { position: relative; overflow: hidden; transition: transform .2s, filter .2s; }
+    .btn:hover, .copy-btn:hover, .quick-repeat-btn:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.08); }
+    .btn:active, .copy-btn:active, .quick-repeat-btn:active { transform: translateY(2px) scale(.96); }
+    .btn-primary { animation: glow 2s ease-in-out infinite; }
+    .ripple { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: #fff9; pointer-events: none; animation: ripple .6s ease-out forwards; }
+    .confetti { position: fixed; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; z-index: 10; }
+    @keyframes aurora { 50% { background-position: 100% 50%; } }
+    @keyframes shine { to { background-position: 300% center; } }
+    @keyframes spin { 60%, 100% { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+    @keyframes glow { 50% { box-shadow: 0 4px 0 #b85a2a, 0 0 24px #ff8a5c; } }
+    @keyframes ripple { to { transform: scale(12); opacity: 0; } }
+
+    /* ——— RAINBOW THEME ——— */
+    :root { --rainbow: linear-gradient(90deg, #ff3d6e, #ff8a00, #e6b800, #19b96b, #0aa5d9, #7c5cff, #e040c8, #ff3d6e); }
+    @property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    @keyframes turn { to { --angle: 360deg; } }
+    .rainbow, .title-group h1, .subhead, .input-label label, .repeat-group label, .output-header > span:first-child {
+      background-image: var(--rainbow); background-size: 300% auto; -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
+    .subhead i, .input-label label i, .repeat-group label i, .output-header > span:first-child i { -webkit-text-fill-color: #ff6b4a; }
+    .card { border: 4px solid transparent; background: linear-gradient(#fff7eaf2, #fff7eaf2) padding-box,
+      conic-gradient(from var(--angle), #ff3d6e, #ff8a00, #e6b800, #19b96b, #0aa5d9, #7c5cff, #ff3d6e) border-box;
+      animation: cardIn .7s both, turn 5s linear infinite; }
+    [data-theme="dark"] .card { border-color: transparent; background: linear-gradient(#1d1833f2, #1d1833f2) padding-box,
+      conic-gradient(from var(--angle), #ff3d6e, #ff8a00, #e6b800, #19b96b, #0aa5d9, #7c5cff, #ff3d6e) border-box; }
+    .btn-primary { background: var(--rainbow); background-size: 300% auto; color: #fff; text-shadow: 0 1px 3px #0008;
+      animation: shine 4s linear infinite, glow 2s ease-in-out infinite; }
+    .theme-btn, [data-theme="dark"] .theme-btn { animation: halo 3s linear infinite; }
+    .theme-btn i { display: inline-block; animation: turnIcon 4s linear infinite; }
+    .credit { font-weight: 800; font-size: .9rem; }
+    #sourceText:focus, [data-theme="dark"] #sourceText:focus { border-color: #7c5cff; box-shadow: 0 0 18px #7c5cff99; }
+    #bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    @keyframes turnIcon { to { transform: rotate(360deg); } }
+    @keyframes halo { 0%, 100% { box-shadow: 0 0 14px 2px #ff3d6e; } 33% { box-shadow: 0 0 18px 4px #19b96b; } 66% { box-shadow: 0 0 18px 4px #7c5cff; } }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+    .font-list { display: flex; gap: .4rem; overflow-x: auto; padding: .2rem .2rem .7rem; flex-shrink: 0; }
+    .font-chip { flex: none; padding: .35rem .9rem; border-radius: 60px; border: 3px solid #f5c78a; background: #fff8e8; color: #3d2b16; font-weight: 700; cursor: pointer; }
+    .font-chip:hover { transform: translateY(-2px); }
+    .font-chip[aria-pressed="true"] { border-color: #fff; background: var(--rainbow); background-size: 300% auto; color: #fff; text-shadow: 0 1px 3px #000a; animation: shine 4s linear infinite; }
+    [data-theme="dark"] .font-chip[aria-pressed="false"] { background: #2b2447; color: #f3eaff; border-color: #6a589c; }
+  </style>
+</head>
+<body>
+
+  <script>
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+
+  <!-- FLOATING SHAPES -->
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- BOUNCING ICON -->
+  <div class="bounce-icon">
+    <i class="fas fa-robot"></i>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="title-group">
+        <i class="fas fa-repeat"></i>
+        <h1>Text Repeater</h1>
+        <div class="infinity-badge">
+          <i class="fas fa-infinity"></i> up to 100000
+        </div>
+      </div>
+      <button class="theme-btn" id="themeBtn" aria-label="Dark / light mode"><i class="fas fa-moon"></i></button>
+    </div>
+    <div class="subhead">
+      <i class="fas fa-pencil-alt"></i> Type · repeat · generate with a smile!
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-area">
+      <div class="input-label">
+        <label><i class="fas fa-file-alt"></i> Source</label>
+        <small><i class="fas fa-code"></i>Mr PRINCE</small>
+      </div>
+      <textarea id="sourceText" placeholder="Paste or type your text here…"></textarea>
+    </div>
+
+    <div class="font-list" id="fontList" role="group" aria-label="Font style"></div>
+
+    <!-- CONTROLS — REPEAT INPUT + QUICK BUTTONS + ACTION BUTTONS IN STRAIGHT LINE -->
+    <div class="controls">
+      <div class="controls-row">
+        <div class="repeat-group">
+          <label><i class="fas fa-sync-alt"></i> Repeat</label>
+          <input type="number" id="repeatCount" min="1" max="100000" value="5" step="1">
+          <span class="multiply-sign">×</span>
+          <select id="separator" aria-label="Separator">
+            <option value="">No gap</option>
+            <option value=" " selected>Space</option>
+            <option value="&#10;">New line</option>
+            <option value=", ">Comma</option>
+          </select>
+        </div>
+        <div class="quick-repeat-group">
+          <button class="quick-repeat-btn" data-value="100"><i class="fas fa-bolt"></i>100</button>
+          <button class="quick-repeat-btn" data-value="300"><i class="fas fa-bolt"></i>300</button>
+          <button class="quick-repeat-btn" data-value="500"><i class="fas fa-bolt"></i>500</button>
+          <button class="quick-repeat-btn" data-value="999"><i class="fas fa-bolt"></i>999</button>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="action-group">
+          <button class="btn btn-primary" id="generateBtn"><i class="fas fa-play"></i> Generate</button>
+          <button class="btn btn-secondary" id="clearBtn"><i class="fas fa-eraser"></i> Clear</button>
+          <button class="copy-btn" id="copyBtn"><i class="fas fa-copy"></i> Copy</button>
+          <button class="btn btn-secondary" id="downloadBtn"><i class="fas fa-download"></i> Save .txt</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="output-section">
+      <div class="output-header">
+        <span><i class="fas fa-file-export"></i> Output</span>
+        <span class="char-badge" id="charCount"><i class="fas fa-font"></i> 0 chars</span>
+      </div>
+      <div id="output"></div>
+      <div class="footer-actions">
+        <span class="limit-badge" id="stats">0 words, 0 lines</span>
+        <span class="credit rainbow">Made by Mr PRINCE</span>
+        <span class="limit-badge"><i class="fas fa-bolt"></i> Ctrl + Enter: generate, Esc: clear</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+
+  <script>
+const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', a = A.toLowerCase(), D = '0123456789';
+// Unicode ke math alphabets: [capital, small, digit] ka pehla code
+const math = (up, low, num, holes = {}) => c => {
+  if (holes[c]) return holes[c];
+  let i;
+  if ((i = A.indexOf(c)) >= 0) return String.fromCodePoint(up + i);
+  if ((i = a.indexOf(c)) >= 0) return String.fromCodePoint(low + i);
+  if (num && (i = D.indexOf(c)) >= 0) return String.fromCodePoint(num + i);
+  return c;
+};
+const table = (from, to) => { const t = [...to]; return c => t[from.indexOf(c)] || c; };
+const caseless = list => table(A + a, list + list);
+const mark = m => c => /\s/.test(c) ? c : c + m;
+const FONTS = {
+  'Normal': c => c,
+  'Bold': math(0x1D400, 0x1D41A, 0x1D7CE),
+  'Italic': math(0x1D434, 0x1D44E, 0, { h: 'ℎ' }),
+  'Bold Italic': math(0x1D468, 0x1D482),
+  'Script': math(0x1D49C, 0x1D4B6, 0, { B: 'ℬ', E: 'ℰ', F: 'ℱ', H: 'ℋ', I: 'ℐ', L: 'ℒ', M: 'ℳ', R: 'ℛ', e: 'ℯ', g: 'ℊ', o: 'ℴ' }),
+  'Bold Script': math(0x1D4D0, 0x1D4EA),
+  'Gothic': math(0x1D504, 0x1D51E, 0, { C: 'ℭ', H: 'ℌ', I: 'ℑ', R: 'ℜ', Z: 'ℨ' }),
+  'Bold Gothic': math(0x1D56C, 0x1D586),
+  'Double': math(0x1D538, 0x1D552, 0x1D7D8, { C: 'ℂ', H: 'ℍ', N: 'ℕ', P: 'ℙ', Q: 'ℚ', R: 'ℝ', Z: 'ℤ' }),
+  'Sans': math(0x1D5A0, 0x1D5BA, 0x1D7E2),
+  'Sans Bold': math(0x1D5D4, 0x1D5EE, 0x1D7EC),
+  'Sans Italic': math(0x1D608, 0x1D622),
+  'Sans Bold Italic': math(0x1D63C, 0x1D656),
+  'Typewriter': math(0x1D670, 0x1D68A, 0x1D7F6),
+  'Wide': c => { const n = c.charCodeAt(0); return n > 32 && n < 127 ? String.fromCharCode(n + 65248) : c; },
+  'Bubble': table(A + a + D, 'ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ⓪①②③④⑤⑥⑦⑧⑨'),
+  'Black Bubble': caseless('🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩'),
+  'Square': caseless('🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉'),
+  'Black Square': caseless('🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉'),
+  'Small Caps': table(a, 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ'),
+  'Tiny': table(a + D, 'ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ⁰¹²³⁴⁵⁶⁷⁸⁹'),
+  'Upside Down': table(a, 'ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz'),
+  'Underline': mark('\u0332'),
+  'Strike': mark('\u0336'),
+  'Slash': mark('\u0338'),
+  'Dotted': mark('\u0323')
+};
+function stylize(text, name) {
+  const out = Array.from(name === 'Upside Down' ? text.toLowerCase() : text, FONTS[name]);
+  return (name === 'Upside Down' ? out.reverse() : out).join('');
+}
+  </script>
+
+  <script>
+    (function() {
+      const sourceText = document.getElementById('sourceText');
+      const repeatCount = document.getElementById('repeatCount');
+      const generateBtn = document.getElementById('generateBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const outputDiv = document.getElementById('output');
+      const charCount = document.getElementById('charCount');
+      const copyBtn = document.getElementById('copyBtn');
+      const quickBtns = document.querySelectorAll('.quick-repeat-btn');
+
+      let fullText = '';
+      let currentFont = 'Normal';
+      const fontList = document.getElementById('fontList');
+      Object.keys(FONTS).forEach(name => {
+        const chip = document.createElement('button');
+        chip.className = 'font-chip';
+        chip.textContent = stylize(name, name === 'Upside Down' ? 'Normal' : name);
+        chip.title = name;
+        chip.setAttribute('aria-pressed', name === currentFont);
+        chip.addEventListener('click', () => {
+          currentFont = name;
+          fontList.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === chip));
+          generateRepeatedText();
+        });
+        fontList.appendChild(chip);
+      });
+
+      function updateOutput(text) {
+        fullText = text;
+        outputDiv.textContent = text.length > 100000
+          ? text.slice(0, 100000) + '\n\n… (sirf preview, Copy aur Save mein poora text aaye ga)'
+          : text;
+        const len = text.length;
+        charCount.innerHTML = `<i class="fas fa-font"></i> ${len} char${len !== 1 ? 's' : ''}`;
+      }
+
+      window.getFullText = () => fullText;
+
+      function generateRepeatedText() {
+        const base = stylize(sourceText.value, currentFont);
+        let rawCount = repeatCount.value.trim();
+        let count = parseInt(rawCount, 10);
+
+        if (isNaN(count) || count < 1) {
+          count = 1;
+          repeatCount.value = 1;
+        } else if (count > 100000) {
+          count = 100000;
+          repeatCount.value = 100000;
+        }
+
+        if (base === '') {
+          updateOutput('');
+          return;
+        }
+
+        const separator = document.getElementById('separator').value;
+        if ((base.length + separator.length) * count > 20000000) {
+          updateOutput('');
+          toast('Text bohat bara hai, repeat count kam karein');
+          return;
+        }
+        const repeated = Array(count).fill(base).join(separator);
+        updateOutput(repeated);
+      }
+
+      function clearAll() {
+        sourceText.value = '';
+        repeatCount.value = '5';
+        updateOutput('');
+        sourceText.focus();
+      }
+
+      function copyOutput() {
+        const text = fullText;
+        if (!text) {
+          toast('✨ Nothing to copy — output is empty.');
+          return;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => {
+              const original = copyBtn.innerHTML;
+              copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+              setTimeout(() => {
+                copyBtn.innerHTML = original;
+              }, 2000);
+            })
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.left = '-100000px';
+        temp.style.top = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          const success = document.execCommand('copy');
+          if (success) {
+            const original = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => {
+              copyBtn.innerHTML = original;
+            }, 2000);
+          } else {
+            toast('Unable to copy. Please copy manually.');
+          }
+        } catch (err) {
+          toast('Copy failed. Please copy manually.');
+        }
+        document.body.removeChild(temp);
+      }
+
+      let toastTimer;
+      function toast(message) {
+        const el = document.getElementById('toast');
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      // Dark / light mode
+      const themeBtn = document.getElementById('themeBtn');
+      const root = document.documentElement;
+      const setIcon = () => themeBtn.innerHTML = `<i class="fas fa-${root.dataset.theme === 'dark' ? 'sun' : 'moon'}"></i>`;
+      themeBtn.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+        setIcon();
+      });
+      setIcon();
+
+      // Download as .txt
+      document.getElementById('downloadBtn').addEventListener('click', () => {
+        if (!fullText) return toast('Output khali hai');
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([fullText], { type: 'text/plain' }));
+        link.download = 'repeated-text.txt';
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+
+      document.getElementById('separator').addEventListener('change', () => generateBtn.click());
+
+      // Animation sirf asli click par
+      generateBtn.addEventListener('click', (e) => {
+        if (!e.isTrusted) return;
+        outputDiv.classList.remove('flash');
+        void outputDiv.offsetWidth;
+        outputDiv.classList.add('flash');
+      });
+
+      // Quick repeat buttons
+      quickBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const value = this.getAttribute('data-value');
+          repeatCount.value = value;
+          generateBtn.click();
+        });
+      });
+
+      generateBtn.addEventListener('click', generateRepeatedText);
+      clearBtn.addEventListener('click', clearAll);
+      copyBtn.addEventListener('click', copyOutput);
+
+      repeatCount.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          generateBtn.click();
+        }
+      });
+
+      sourceText.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          generateBtn.click();
+        }
+      });
+
+      let debounceTimer = null;
+      sourceText.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          generateBtn.click();
+        }, 300);
+      });
+
+      repeatCount.addEventListener('change', () => {
+        let val = parseInt(repeatCount.value, 10);
+        if (isNaN(val) || val < 1) val = 1;
+        if (val > 100000) val = 100000;
+        repeatCount.value = val;
+        generateBtn.click();
+      });
+
+      repeatCount.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          generateBtn.click();
+        }, 250);
+      });
+
+      window.addEventListener('load', () => {
+        generateBtn.click();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Button ripple
+      document.querySelectorAll('.btn, .copy-btn, .quick-repeat-btn').forEach(btn => {
+        btn.addEventListener('pointerdown', e => {
+          const box = btn.getBoundingClientRect();
+          const dot = document.createElement('span');
+          dot.className = 'ripple';
+          dot.style.left = e.clientX - box.left + 'px';
+          dot.style.top = e.clientY - box.top + 'px';
+          btn.appendChild(dot);
+          setTimeout(() => dot.remove(), 600);
+        });
+      });
+      // Generate par confetti
+      document.getElementById('generateBtn').addEventListener('click', e => {
+        if (calm || !e.isTrusted || !document.getElementById('output').textContent) return;
+        const box = e.currentTarget.getBoundingClientRect();
+        const colors = ['#ff6b4a', '#ffd93d', '#6bcbff', '#a8e6cf', '#ff6b9d', '#7c6cff'];
+        for (let i = 0; i < 40; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti';
+          piece.style.background = colors[i % colors.length];
+          piece.style.left = box.left + box.width / 2 + 'px';
+          piece.style.top = box.top + 'px';
+          document.body.appendChild(piece);
+          const x = (Math.random() - .5) * 360;
+          const y = -80 - Math.random() * 180;
+          piece.animate([
+            { transform: 'translate(0, 0) rotate(0)', opacity: 1 },
+            { transform: `translate(${x * .7}px, ${y}px) rotate(360deg)`, opacity: 1, offset: .4 },
+            { transform: `translate(${x}px, ${y + 320}px) rotate(720deg)`, opacity: 0 }
+          ], { duration: 1200 + Math.random() * 600, easing: 'ease-out' }).onfinish = () => piece.remove();
+        }
+      });
+    })();
+  </script>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <script>
+    (function () {
+      // Background particles
+      const canvas = document.getElementById('bg');
+      const ctx = canvas.getContext('2d');
+      const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+      resize();
+      addEventListener('resize', resize);
+      const dots = Array.from({ length: 45 }, (_, i) => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+        dx: (Math.random() - .5) * .6, dy: (Math.random() - .5) * .6, hue: i * 8
+      }));
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      (function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        dots.forEach((d, i) => {
+          d.x = (d.x + d.dx + canvas.width) % canvas.width;
+          d.y = (d.y + d.dy + canvas.height) % canvas.height;
+          ctx.fillStyle = ctx.strokeStyle = `hsl(${d.hue}, 90%, 60%)`;
+          ctx.beginPath(); ctx.arc(d.x, d.y, 3, 0, 7); ctx.fill();
+          dots.slice(i + 1).forEach(o => {
+            const far = Math.hypot(d.x - o.x, d.y - o.y);
+            if (far < 120) {
+              ctx.globalAlpha = 1 - far / 120;
+              ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(o.x, o.y); ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+          });
+        });
+        if (!calm) requestAnimationFrame(draw);
+      })();
+
+      // Live word / line counter
+      const output = document.getElementById('output');
+      const stats = document.getElementById('stats');
+      new MutationObserver(() => {
+        const text = window.getFullText();
+        let words = 0;
+        const finder = /\S+/g;
+        while (finder.test(text)) words++;
+        stats.textContent = `${words} words, ${text ? text.split('\n').length : 0} lines`;
+      }).observe(output, { childList: true });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') document.getElementById('clearBtn').click();
+      });
+    })();
+  </script>
+</body>
+</html>
